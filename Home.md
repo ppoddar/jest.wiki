@@ -24,65 +24,26 @@ We will follow the steps to
 
 ------------------
       jar tvf jest-demo.jar 
-         103 Sat Nov 26 23:01:06 CST 2016 META-INF/MANIFEST.MF
-         841 Sun Nov 20 20:35:06 CST 2016 classes/META-INF/persistence.xml
-         283 Sun Nov 20 20:29:16 CST 2016 classes/domain/Movie.class
-       21007 Sun Nov 20 14:58:44 CST 2016 lib/commonj.sdo-2.1.1.jar
-     8318722 Sun Nov 20 10:30:24 CST 2016 lib/eclipselink-2.5.0.jar
-      162126 Sun Nov 20 10:30:52 CST 2016 lib/javax.persistence-2.1.0.jar
-      539705 Sun Nov 20 14:58:32 CST 2016 lib/postgresql-9.1-901.jdbc4.jar
+   103 Sat Dec 17 14:55:38 CST 2016 META-INF/MANIFEST.MF
+   193 Sat Dec 17 14:55:40 CST 2016 domain/Actor.class
+   500 Sat Dec 17 14:55:40 CST 2016 domain/Movie.class
+   283 Sat Dec 17 14:55:40 CST 2016 domain/Person.class
+   902 Thu Dec 08 19:28:50 CST 2016 META-INF/persistence.xml
 ----------------
 
-  All classes are in `classes/` , all dependencies in `lib/` directory.
-  Because `demo` is a JPA application `javax.persistence-2.1.0.jar` is in `lib/` directory.
+  Contains only domain classes and `META-INF/persistence.xml`. Later is important for JEST to function later.
 
-  The important part of packaging is location of `classes/META-INF/persistence.xml`. This descriptor
-  location is necessary for JEST to find the persistence units.
- 
-2. Add some jest to `demo` project to build an WAR
+2. Add some jest to `demo` project 
 
-     JEST will add to `jest-demo.jar` to make a `demo.war`. The additions are a `jest.jar` which contains `JESTServlet` and other JEST classes plus a `web.xml` and a different packaging structure ready for deployment.
+     JEST will assemble `jest-demo.jar` into an web-eabled application. 
+The additions are a `jest.jar` which contains `JESTServlet`, a `Launcher` that starts an embedded web container and web resources such as few  JavaScript/CSS  files.
 
    The jest is added by another `ANT` script as follows
 
 ------------------------------
-    $ ant -Dapp.name=demo -Dapp.jar=./demo/jest-demo.jar
+    $ ant -Dapp.jar=./demo/jest-demo.jar -Dapp.lib=demo/lib/*
 
-    Buildfile: /Users/ppoddar/workspace/jest/build.xml
-    check-app:
-     [echo] Adding jest to:
-     [echo] Application name=demo
-     [echo] Application archive ./demo/jest-demo.jar
-    fetch-dependencies:
-      [get] Getting: https://repo1.maven.org/maven2/org/apache/tomcat/servlet-api/6.0.48/servlet-api-6.0.48.jar
-      [get] To: /Users/ppoddar/workspace/jest/lib/servlet-api.jar
-      [get] Getting: https://repo1.maven.org/maven2/org/json/json/20160810/json-20160810.jar
-      [get] To: /Users/ppoddar/workspace/jest/lib/json.jar
-    compile:
-    createJar:
-      [jar] Building jar: /Users/ppoddar/workspace/jest/jest.jar
-    jestify:
-     [echo] Creating Web Application Archive demo.war
-    [mkdir] Created dir: /var/folders/fy/dmnn9py10fj8mc210fhjvtgh0000gn/T/null42482948
-    [unzip] Expanding: /Users/ppoddar/workspace/jest/demo/jest-demo.jar into tmp/WEB-INF
-     [echo] adding jest.jar to application
-      [jar] Building jar: /Users/ppoddar/workspace/jest/demo.war
-    BUILD SUCCESSFUL
-    Total time: 2 seconds
--------------------------------
+    This will assemble requisite artifacts and start an application with embedded Tomcat.
 
 
-3. Deploy `demo.war` to Servlet Container 
-
-Start a Servlet Container. This example uses Tomcat.
-
----------------------
-     $ ant deploy
----------------------
-
-
-4. Verify
- 
-------------------------
-     $ open http://localhost:8080/demo/
-------------------------
+3. Open a browser http://localhost:8080/
