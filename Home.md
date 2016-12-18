@@ -46,7 +46,8 @@ The additions are a `jest.jar` which contains `JESTServlet`, a `Launcher` that s
     $ ant -Dapp.jar=./demo/jest-demo.jar -Dapp.lib=demo/lib/*
 ```
 ------------------------------
-    This will assemble requisite artifacts and start an application with embedded Tomcat.
+    
+This will assemble requisite artifacts and start an application with embedded Tomcat.
 
 
-3. Open a browser `http://localhost:8080/`
+3. Visit  `http://localhost:8080/` to see the application
